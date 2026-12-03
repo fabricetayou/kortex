@@ -1,0 +1,416 @@
+/* Kortex — l'habit du site. Une seule feuille, partagée par toutes les pages. */
+
+:root {
+  --paper: #f7f4ed;
+  --paper-soft: #fdfbf5;
+  --ink: #23252e;
+  --muted: #5c6070;
+  --line: #e5dfd0;
+  --accent: #3d3887;
+  --accent-deep: #2f2b6b;
+  --accent-soft: #eceaf8;
+  --dark: #1d1f27;
+  --dark-soft: #2a2c38;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 66rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+a { color: var(--accent); }
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- L'en-tête ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand svg { display: block; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+}
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding-block: 0.2rem;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Le héros ---------- */
+
+.hero {
+  padding-block: 5.5rem 5rem;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 1.1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin: 0 auto;
+  max-width: 24ch;
+}
+
+.hero .lede {
+  color: var(--muted);
+  font-size: 1.18rem;
+  line-height: 1.6;
+  margin: 1.4rem auto 0;
+  max-width: 44rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.8rem;
+  margin-top: 2.4rem;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--paper-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.6rem;
+  transition: background 0.15s ease;
+}
+
+.button:hover,
+.button:focus-visible { background: var(--accent-deep); }
+
+.link-arrow {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+.link-arrow:hover,
+.link-arrow:focus-visible { color: var(--accent-deep); }
+
+/* ---------- Les sections ---------- */
+
+.section {
+  border-top: 1px solid var(--line);
+  padding-block: 4.5rem;
+}
+
+.section-alt { background: var(--paper-soft); }
+
+.section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 2.2rem;
+  max-width: 30ch;
+}
+
+/* ---------- Les cartes ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.4rem;
+}
+
+.card {
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1.7rem 1.6rem;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover { border-color: var(--accent); }
+
+.section-alt .card { background: var(--paper); }
+
+.card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card p { color: var(--muted); margin: 0.8rem 0 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.agent-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.7rem;
+  white-space: nowrap;
+}
+
+.role {
+  color: var(--accent) !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Les étapes ---------- */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.7rem;
+  max-width: 40rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.steps h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0.35rem 0 0.2rem;
+}
+
+.steps p { color: var(--muted); margin: 0; }
+
+/* ---------- L'appel de la notice ---------- */
+
+.notice-cta {
+  margin-top: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+}
+
+.notice-cta h3 { font-size: 1.35rem; }
+
+.notice-cta p {
+  color: var(--muted) !important;
+  margin: 0.5rem 0 0;
+  max-width: 34rem;
+}
+
+/* ---------- La page de la notice ---------- */
+
+.page-content {
+  padding-block: 3.8rem 4.8rem;
+  max-width: 48rem;
+}
+
+.page-content h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+}
+
+.page-content .page-meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 2.6rem;
+}
+
+.page-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 2.8rem 0 1rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.page-content p { color: var(--muted); margin: 0 0 1.1rem; }
+
+.page-content h2 + p,
+.page-content h1 + p { margin-top: 0; }
+
+.page-content ul,
+.page-content ol { color: var(--muted); padding-left: 1.4rem; margin: 0 0 1.2rem; }
+.page-content li { margin-bottom: 0.55rem; }
+.page-content li::marker { color: var(--accent); font-weight: 700; }
+
+.page-content strong { color: var(--ink); }
+
+.page-content em { color: var(--ink); }
+
+.page-content .backlink {
+  display: inline-block;
+  margin-top: 2.6rem;
+}
+
+/* ---------- Le pied ---------- */
+
+.site-footer {
+  background: var(--dark);
+  color: #c9cbd6;
+  padding-block: 3.2rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem 2.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--paper);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.footer-tag { margin: 0; color: #9a9dab; font-size: 0.95rem; }
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
+
+.footer-nav a {
+  color: #c9cbd6;
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 1px solid transparent;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: var(--paper);
+  border-bottom-color: var(--paper);
+}
+
+.fine {
+  color: #7e8190;
+  font-size: 0.85rem;
+  margin: 1.6rem 0 0;
+}
+
+/* ---------- Le petit écran ---------- */
+
+@media (max-width: 40rem) {
+  .hero { padding-block: 3.8rem 3.4rem; }
+  .section { padding-block: 3.2rem; }
+  .steps li { grid-template-columns: 2.6rem 1fr; gap: 0.9rem; }
+  .step-num { width: 2.6rem; height: 2.6rem; font-size: 1.15rem; }
+  .notice-cta { align-items: flex-start; }
+}
